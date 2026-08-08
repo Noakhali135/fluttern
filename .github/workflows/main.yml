@@ -1,0 +1,27 @@
+name: Generate Flutter Project
+
+on:
+  workflow_dispatch: # Trigger manually from your phone
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+
+      - name: Create Flutter App
+        run: |
+          flutter create --org com.example . --overwrite
+
+      - name: Commit and push generated files
+        run: |
+          git config --global user.name 'github-actions[bot]'
+          git config --global user.email 'github-actions[bot]@users.noreply.github.com'
+          git add .
+          git commit -m "Auto-generated Flutter template files"
+          git push
